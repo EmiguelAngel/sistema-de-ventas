@@ -1,0 +1,183 @@
+/* src/app/core/layout/sidebar/sidebar.component.css */
+.sidebar-modern {
+  width: 280px;
+  min-width: 280px;
+  background: rgba(31, 41, 55, 0.95);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  z-index: 1020;
+  padding-top: 80px;
+}
+
+.sidebar-content {
+  height: calc(100% - 80px);
+  overflow-y: auto;
+}
+
+/* Navigation Groups */
+.nav-group-title {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+  padding-left: 0.75rem;
+}
+
+/* Navigation Links */
+.nav-link-modern {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  font-weight: 500;
+}
+
+.nav-link-modern:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(4px);
+}
+
+.nav-link-modern.active {
+  color: white;
+  background: rgba(99, 102, 241, 0.3);
+  border-left: 3px solid #6366f1;
+}
+
+.nav-link-modern.active .nav-indicator {
+  width: 100%;
+}
+
+/* Navigation Indicator */
+.nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.3) 0%, transparent 100%);
+  transition: width 0.3s ease;
+  z-index: -1;
+}
+
+/* Icons */
+.nav-link-modern i {
+  transition: all 0.3s ease;
+}
+
+.nav-link-modern:hover i {
+  transform: scale(1.1);
+}
+
+.nav-link-modern.active i {
+  color: #6366f1;
+}
+
+/* Badges */
+.badge {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Connection Status */
+.connection-status {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.status-dot.online {
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+}
+
+.status-dot.offline {
+  background: #ef4444;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.6);
+}
+
+/* Version Info */
+.version-info {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+
+/* Scrollbar */
+.sidebar-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .sidebar-modern {
+    transform: translateX(-100%);
+  }
+
+  .sidebar-modern.mobile-open {
+    transform: translateX(0);
+  }
+}
+
+/* Animaciones */
+.nav-link-modern {
+  animation: slideInLeft 0.3s ease;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Estados hover especiales para demos */
+.nav-link-modern:has(.bi-play-circle):hover {
+  background: linear-gradient(45deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+}
+
+.nav-link-modern:has(.text-success):hover .bi-play-circle {
+  color: #10b981 !important;
+}
+
+.nav-link-modern:has(.text-info):hover .bi-play-circle {
+  color: #3b82f6 !important;
+}
+
+.nav-link-modern:has(.text-warning):hover .bi-play-circle {
+  color: #f59e0b !important;
+}
+
+.nav-link-modern:has(.text-danger):hover .bi-play-circle {
+  color: #ef4444 !important;
+}

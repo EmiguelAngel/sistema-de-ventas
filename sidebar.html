@@ -1,0 +1,129 @@
+<!-- src/app/core/layout/sidebar/sidebar.component.html -->
+<nav class="sidebar-modern glass-dark h-100">
+  <div class="sidebar-content d-flex flex-column h-100 p-3">
+
+    <!-- Navigation Menu -->
+    <div class="nav-section flex-grow-1">
+      <div class="nav-group mb-4">
+        <h6 class="nav-group-title text-light opacity-75 mb-3 text-uppercase small fw-bold">
+          Principal
+        </h6>
+
+        <!-- Dashboard -->
+        <a href="#" class="nav-link-modern d-flex align-items-center p-3 mb-2"
+           [class.active]="currentRoute === 'dashboard'"
+           (click)="navigateTo('dashboard', $event)">
+          <i class="bi bi-speedometer2 me-3 fs-5"></i>
+          <span class="nav-text">Dashboard</span>
+          <div class="nav-indicator"></div>
+        </a>
+
+        <!-- Punto de Venta -->
+        <a href="#" class="nav-link-modern d-flex align-items-center p-3 mb-2"
+           [class.active]="currentRoute === 'pos'"
+           (click)="navigateTo('pos', $event)">
+          <i class="bi bi-cash-register me-3 fs-5"></i>
+          <span class="nav-text">Punto de Venta</span>
+          <span class="badge bg-success ms-auto" *ngIf="ventasHoy > 0">{{ ventasHoy }}</span>
+          <div class="nav-indicator"></div>
+        </a>
+
+        <!-- Productos -->
+        <a href="#" class="nav-link-modern d-flex align-items-center p-3 mb-2"
+           [class.active]="currentRoute === 'productos'"
+           (click)="navigateTo('productos', $event)">
+          <i class="bi bi-box-seam me-3 fs-5"></i>
+          <span class="nav-text">Productos</span>
+          <span class="badge bg-warning ms-auto" *ngIf="productosStockBajo > 0">{{ productosStockBajo }}</span>
+          <div class="nav-indicator"></div>
+        </a>
+
+        <!-- Ventas -->
+        <a href="#" class="nav-link-modern d-flex align-items-center p-3 mb-2"
+           [class.active]="currentRoute === 'ventas'"
+           (click)="navigateTo('ventas', $event)">
+          <i class="bi bi-graph-up me-3 fs-5"></i>
+          <span class="nav-text">Ventas</span>
+          <div class="nav-indicator"></div>
+        </a>
+
+        <!-- Usuarios -->
+        <a href="#" class="nav-link-modern d-flex align-items-center p-3 mb-2"
+           [class.active]="currentRoute === 'usuarios'"
+           (click)="navigateTo('usuarios', $event)">
+          <i class="bi bi-people me-3 fs-5"></i>
+          <span class="nav-text">Usuarios</span>
+          <div class="nav-indicator"></div>
+        </a>
+      </div>
+
+      <!-- Sección de Patrones de Diseño -->
+      <div class="nav-group mb-4">
+        <h6 class="nav-group-title text-light opacity-75 mb-3 text-uppercase small fw-bold">
+          Patrones de Diseño
+        </h6>
+
+        <!-- Factory Pattern Demo -->
+        <a href="#" class="nav-link-modern d-flex align-items-center p-3 mb-2"
+           (click)="demostrarFactoryPattern($event)">
+          <i class="bi bi-gear me-3 fs-5"></i>
+          <span class="nav-text">Factory Pattern</span>
+          <i class="bi bi-play-circle ms-auto text-success"></i>
+          <div class="nav-indicator"></div>
+        </a>
+
+        <!-- Observer Pattern Demo -->
+        <a href="#" class="nav-link-modern d-flex align-items-center p-3 mb-2"
+           (click)="demostrarObserverPattern($event)">
+          <i class="bi bi-eye me-3 fs-5"></i>
+          <span class="nav-text">Observer Pattern</span>
+          <i class="bi bi-play-circle ms-auto text-info"></i>
+          <div class="nav-indicator"></div>
+        </a>
+
+        <!-- Facade Pattern Demo -->
+        <a href="#" class="nav-link-modern d-flex align-items-center p-3 mb-2"
+           (click)="demostrarFacadePattern($event)">
+          <i class="bi bi-building me-3 fs-5"></i>
+          <span class="nav-text">Facade Pattern</span>
+          <i class="bi bi-play-circle ms-auto text-warning"></i>
+          <div class="nav-indicator"></div>
+        </a>
+
+        <!-- Todos los Patrones -->
+        <a href="#" class="nav-link-modern d-flex align-items-center p-3 mb-2"
+           (click)="demostrarTodosLosPatrones($event)">
+          <i class="bi bi-collection me-3 fs-5"></i>
+          <span class="nav-text">Demo Completa</span>
+          <i class="bi bi-rocket ms-auto text-danger"></i>
+          <div class="nav-indicator"></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer Info -->
+    <div class="sidebar-footer mt-auto pt-3 border-top border-light border-opacity-25">
+      <div class="connection-status mb-3">
+        <div class="d-flex align-items-center">
+          <div class="status-dot me-2" [class.online]="isConnected" [class.offline]="!isConnected"></div>
+          <small class="text-light">
+            {{ isConnected ? 'Conectado' : 'Desconectado' }}
+          </small>
+        </div>
+        <small class="text-light opacity-75 d-block">Backend: {{ backendStatus }}</small>
+      </div>
+
+      <div class="version-info text-center">
+        <small class="text-light opacity-50">
+          <i class="bi bi-code-square me-1"></i>
+          Sistema de Ventas v1.0.0
+        </small>
+        <div class="mt-1">
+          <small class="text-light opacity-50">
+            Angular {{ angularVersion }} + Spring Boot
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
